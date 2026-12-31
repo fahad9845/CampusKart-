@@ -1,7 +1,9 @@
 // Original, local SVG product illustrations keep the sample catalogue usable offline.
-const fs = require('fs');
-const path = require('path');
-const folder = path.join(__dirname, '../public/images');
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const folder = path.join(path.dirname(fileURLToPath(import.meta.url)), '../public/images');
 fs.mkdirSync(folder, { recursive: true });
 const art = {
   book: '<g transform="rotate(-12 300 200)"><path d="M190 90h195v240H190q-20-4-20-22V113q0-23 20-23" fill="#315c72"/><path d="M190 90h195v218H190z" fill="#427e91"/><path d="M192 310h190v16H192q-12-8 0-16" fill="#fff6df"/><path d="M202 90v218" stroke="#74a0aa" stroke-width="3"/><text x="228" y="150" fill="#f4ebd8" font-size="21" font-family="Georgia">CAMPUS</text><text x="228" y="179" fill="#f4ebd8" font-size="17" font-family="Georgia">ESSENTIALS</text><path d="M230 225l50-30 50 30-50 30zM230 239l50 30 50-30" fill="none" stroke="#d8bf79" stroke-width="3"/></g>',
